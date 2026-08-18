@@ -1,0 +1,15 @@
+{
+  "name": "tokportal-examples-node",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "description": "TokPortal API quickstart (Node.js, @tokportal/node)",
+  "scripts": {
+    "start": "node quickstart.mjs",
+    "check": "node --check quickstart.mjs && node --check quickstart-fetch.mjs"
+  },
+  "dependencies": {
+    "@tokportal/node": "^0.1.1"
+  },
+  "engines": { "node": ">=18" }
+}
