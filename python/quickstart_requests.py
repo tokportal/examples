@@ -30,7 +30,7 @@ def api(method, path, **kwargs):
 
 
 bundle = api("POST", "/bundles", json={
-    "bundle_type": "account_and_videos", "platform": "tiktok", "country": "USA",
+    "bundle_type": "account_and_videos", "platform": "tiktok", "country": "US",
     "title": "US launch", "videos_quantity": 1,
 })
 bundle_id = bundle["data"]["id"]

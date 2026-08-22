@@ -25,7 +25,7 @@ async function api(method, path, body) {
 }
 
 const bundle = await api("POST", "/bundles", {
-  bundle_type: "account_and_videos", platform: "tiktok", country: "USA", title: "US launch", videos_quantity: 1,
+  bundle_type: "account_and_videos", platform: "tiktok", country: "US", title: "US launch", videos_quantity: 1,
 });
 const bundleId = bundle.data.id;
 

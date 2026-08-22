@@ -29,7 +29,7 @@ try:
     bundle = client.bundles.create({
         "bundle_type": "account_and_videos",
         "platform": "tiktok",
-        "country": "USA",
+        "country": "US",
         "title": "US launch",
         "videos_quantity": 1,
     })

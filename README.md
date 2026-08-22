@@ -1,6 +1,6 @@
 # TokPortal examples
 
-TokPortal is the managed social infrastructure API: real TikTok, Instagram and YouTube accounts created, warmed and operated by human account managers in 16+ countries — exposed as a REST API and an MCP server. No OAuth per account, no 25-posts/day cap, no app review.
+TokPortal is the managed social infrastructure API: real TikTok and Instagram accounts created, warmed and operated by human account managers in 16+ countries — exposed as a REST API and an MCP server. No OAuth per account, no 25-posts/day cap, no app review.
 
 Docs https://developers.tokportal.com · API base https://app.tokportal.com/api/ext · OpenAPI https://developers.tokportal.com/openapi.json · MCP remote https://app.tokportal.com/api/ext/mcp · Get an API key https://app.tokportal.com/developer/api-keys · llms.txt https://developers.tokportal.com/llms.txt
 
@@ -8,7 +8,7 @@ Docs https://developers.tokportal.com · API base https://app.tokportal.com/api/
 
 Runnable quickstarts for the TokPortal API. Every example walks the same happy path:
 
-1. **Create a bundle** — `POST /bundles` (a fresh managed TikTok account in the USA + 1 video slot; credits are debited here)
+1. **Create a bundle** — `POST /bundles` (a fresh managed TikTok account in the US + 1 video slot; credits are debited here)
 2. **Upload the video** — presigned `POST /upload/video` → `PUT upload_url`, or one-shot multipart `POST /upload/video/direct`
 3. **Configure** — `PUT /bundles/{id}/account` (username, visible name, bio) and `PUT /bundles/{id}/videos/1` (`video_type`, `video_url` = `public_url`, `description`, `target_publish_date`)
 4. **Publish** — `GET /bundles/{id}/publish-readiness` then `POST /bundles/{id}/publish`

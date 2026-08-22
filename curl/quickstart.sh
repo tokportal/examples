@@ -20,11 +20,11 @@ echo "1) Who am I / balance"
 api "$BASE/me" | jq '.data.email'
 api "$BASE/credits/balance" | jq '.data'
 
-echo "2) Create bundle (TikTok, USA, 1 video)  -- debits credits"
+echo "2) Create bundle (TikTok, US, 1 video)  -- debits credits"
 BUNDLE_ID=$(api -X POST "$BASE/bundles" -H "Content-Type: application/json" -d '{
   "bundle_type": "account_and_videos",
   "platform": "tiktok",
-  "country": "USA",
+  "country": "US",
   "title": "US launch",
   "videos_quantity": 1
 }' | jq -r '.data.id')
