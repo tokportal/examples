@@ -10,7 +10,8 @@ Runnable quickstarts for the TokPortal API. Every example walks the same happy p
 
 1. **Create a bundle** — `POST /bundles` (a fresh managed TikTok account in the US + 1 video slot; credits are debited here)
 2. **Upload the video** — presigned `POST /upload/video` → `PUT upload_url`, or one-shot multipart `POST /upload/video/direct`
-3. **Configure** — `PUT /bundles/{id}/account` (username, visible name, bio) and `PUT /bundles/{id}/videos/1` (`video_type`, `video_url` = `public_url`, `description`, `target_publish_date`)
+3. **Configure** — `PUT /bundles/{id}/account` (username, visible name, bio) and `PUT /bundles/{id}/videos/1` (`video_type`, `video_url` = `public_url`, `description`, `target_publish_date`).
+   `target_publish_date` is the **first day of a 2-day publishing window** — the manager may post that day or the next — and the end day is derived (that day + 1); `target_publish_end_date` is rejected on this endpoint. Minimum lead time: 3 days ahead while the account is still being created, 1 day for an existing or delivered account (the quickstarts use today + 7). Publishing may still shift a date; the publish response reports it in `adjusted_videos`.
 4. **Publish** — `GET /bundles/{id}/publish-readiness` then `POST /bundles/{id}/publish`
 5. **Get the account** — `GET /bundles/{id}` → `saved_account_id` → `GET /accounts/{saved_account_id}` (username, `profile_url`); or listen to the `account.in_review` / `account.finalized` webhooks
 
